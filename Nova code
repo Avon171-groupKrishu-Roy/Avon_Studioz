@@ -1,0 +1,659 @@
+npx create-react-app AvonStudioz-brand
+cd AvonStudioz-brand
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        gold: "#FFD700",
+        dark: "#0a0a0a",
+      },
+    },
+  },
+  plugins: [],
+};
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fallback styling if Tailwind not loaded */
+body {
+  background: #0a0a0a;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.section {
+  padding: 6rem 1rem;
+  text-align: center;
+}
+.glow {
+  color: #ffd700;
+  text-shadow: 0 0 10px #ffd70099;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s ease forwards;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+import React, { useState } from "react";
+
+const Header = () => {
+  const [open, setOpen] = useState(false);
+
+  const navLinks = [
+    "Home",
+    "Inspiration",
+    "Education",
+    "Movies",
+    "Designs",
+    "Music",
+    "Testimonials",
+    "Contact",
+  ];
+
+  return (
+    <header className="fixed top-0 left-0 w-full bg-dark/80 backdrop-blur-md text-white z-50 shadow-md">
+      <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+        <h1 className="text-2xl font-bold tracking-wide text-gold">
+          AvonStudioz <span className="text-sm text-gray-400">| by Nova Coder</span>
+        </h1>
+
+        {/* Desktop Menu */}
+        <nav className="hidden md:flex gap-6 text-sm font-medium">
+          {navLinks.map((link) => (
+            <a
+              key={link}
+              href={`#${link.toLowerCase()}`}
+              className="hover:text-gold transition-all duration-200"
+            >
+              {link}
+            </a>
+          ))}
+        </nav>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="md:hidden text-gold"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+        >
+          ☰
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {open && (
+        <nav className="md:hidden bg-dark border-t border-gold/20 flex flex-col items-center space-y-4 py-4 text-sm">
+          {navLinks.map((link) => (
+            <a
+              key={link}
+              href={`#${link.toLowerCase()}`}
+              className="hover:text-gold transition-all duration-200"
+              onClick={() => setOpen(false)}
+            >
+              {link}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+};
+
+export default Header;
+
+import React from "react";
+
+const Hero = () => {
+  return (
+    <section
+      id="home"
+      className="min-h-screen flex flex-col justify-center items-center text-center bg-gradient-to-b from-black via-dark to-black relative overflow-hidden"
+    >
+      {/* Glowing background circles */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute w-72 h-72 bg-gold/20 rounded-full blur-3xl top-10 left-20 animate-pulse"></div>
+        <div className="absolute w-96 h-96 bg-gold/10 rounded-full blur-3xl bottom-10 right-10 animate-pulse"></div>
+      </div>
+
+      {/* Hero Content */}
+      <h1 className="text-5xl md:text-7xl font-extrabold glow mb-4 fade-in">
+        AvonStudioz
+      </h1>
+      <p className="text-gray-300 max-w-xl fade-in text-lg md:text-xl leading-relaxed">
+        Creativity, Motivation & Innovation — built with design, code, and passion.  
+        <span className="block text-gold font-semibold mt-2">
+          by Nova Coder
+        </span>
+      </p>
+
+      {/* CTA */}
+      <div className="mt-8 flex gap-6 fade-in">
+        <a
+          href="#inspiration"
+          className="px-6 py-3 bg-gold text-black font-semibold rounded-full hover:bg-white transition-all"
+        >
+          Explore Inspiration
+        </a>
+        <a
+          href="#contact"
+          className="px-6 py-3 border border-gold text-gold rounded-full hover:bg-gold hover:text-black transition-all"
+        >
+          Connect
+        </a>
+      </div>
+
+      {/* Stats */}
+      <div className="mt-16 grid grid-cols-3 gap-6 text-gray-400 fade-in">
+        <div>
+          <h3 className="text-3xl text-gold font-bold">+1000</h3>
+          <p className="text-sm">Ideas Shared</p>
+        </div>
+        <div>
+          <h3 className="text-3xl text-gold font-bold">+500</h3>
+          <p className="text-sm">Projects Inspired</p>
+        </div>
+        <div>
+          <h3 className="text-3xl text-gold font-bold">+100</h3>
+          <p className="text-sm">Creative Designs</p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
+
+import React from "react";
+import { inspirations } from "../mock";
+
+const Inspiration = () => {
+  return (
+    <section
+      id="inspiration"
+      className="section bg-gradient-to-b from-dark to-black text-center relative"
+    >
+      <h2 className="text-4xl md:text-5xl font-bold glow mb-10 fade-in">
+        Daily Inspiration
+      </h2>
+      <p className="text-gray-400 max-w-2xl mx-auto mb-12 fade-in">
+        Power your mind every day with creativity, courage, and focus.
+      </p>
+
+      {/* Inspiration Grid */}
+      <div className="grid gap-8 md:grid-cols-3 sm:grid-cols-2 fade-in">
+        {inspirations.map((item, index) => (
+          <div
+            key={index}
+            className="p-6 border border-gold/20 rounded-2xl bg-dark/50 hover:bg-gold/10 transition-all duration-300 hover:scale-105"
+          >
+            <p className="text-lg text-gray-200 italic mb-4">
+              “{item.quote}”
+            </p>
+            <p className="text-gold text-sm font-semibold">
+              — {item.author || "Unknown"}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Energy Line */}
+      <div className="w-1/2 mx-auto h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent my-16 animate-pulse"></div>
+
+      <h3 className="text-2xl font-semibold glow fade-in">
+        Keep Growing, Keep Creating ✨
+      </h3>
+    </section>
+  );
+};
+
+export default Inspiration;
+
+export const inspirations = [
+  { quote: "Success is built daily, not overnight.", author: "Nova Coder" },
+  { quote: "Your mind is your best canvas — draw something bold.", author: "AvonStudioz" },
+  { quote: "Create more than you consume.", author: "Visionary" },
+  { quote: "Consistency beats talent when talent stops showing up.", author: "" },
+  { quote: "Every masterpiece starts as a blank idea.", author: "Nova Coder" },
+  { quote: "Courage begins when comfort ends.", author: "" },
+];
+
+import React from "react";
+import { educations } from "../mock";
+
+const Education = () => {
+  return (
+    <section
+      id="education"
+      className="section bg-gradient-to-b from-black via-dark to-black text-center"
+    >
+      <h2 className="text-4xl md:text-5xl font-bold glow mb-10 fade-in">
+        Education & Growth
+      </h2>
+      <p className="text-gray-400 max-w-2xl mx-auto mb-12 fade-in">
+        A journey of continuous learning — mastering creativity, design, and innovation.
+      </p>
+
+      {/* Education Cards */}
+      <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-8 fade-in">
+        {educations.map((edu, i) => (
+          <div
+            key={i}
+            className="p-6 rounded-2xl bg-dark/60 border border-gold/20 hover:border-gold/40 transition-all duration-300 hover:scale-105 shadow-lg"
+          >
+            <div className="text-4xl mb-4 text-gold">{edu.icon}</div>
+            <h3 className="text-xl font-semibold text-gold mb-2">{edu.title}</h3>
+            <p className="text-gray-300 text-sm leading-relaxed">{edu.description}</p>
+            <p className="text-xs text-gray-500 mt-3">{edu.year}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Education;
+
+export const educations = [
+  {
+    title: "Creative Design Principles",
+    description: "Learning visual hierarchy, typography, and color psychology to create impactful visuals.",
+    year: "2024 – Present",
+    icon: "🎨",
+  },
+  {
+    title: "Web Development & Frontend",
+    description: "Building interactive, fast, and modern UIs using React and Tailwind CSS.",
+    year: "2023 – 2025",
+    icon: "💻",
+  },
+  {
+    title: "Digital Marketing & Branding",
+    description: "Understanding social media, storytelling, and digital influence to grow brands organically.",
+    year: "2023 – 2024",
+    icon: "🚀",
+  },
+  {
+    title: "Psychology of Motivation",
+    description: "Exploring the mindset behind success and self-growth through daily habits.",
+    year: "2022 – 2023",
+    icon: "🧠",
+  },
+  {
+    title: "Film & Visual Storytelling",
+    description: "Analyzing movie dialogues and direction to craft emotional connections in content.",
+    year: "2022",
+    icon: "🎬",
+  },
+  {
+    title: "Music & Sound Creativity",
+    description: "Experimenting with rhythm, composition, and emotional tone to enhance digital art.",
+    year: "2021",
+    icon: "🎵",
+  },
+];
+
+import React from "react";
+import { movies } from "../mock";
+
+const Movies = () => {
+  return (
+    <section
+      id="movies"
+      className="section bg-gradient-to-b from-dark to-black text-center"
+    >
+      <h2 className="text-4xl md:text-5xl font-bold glow mb-10 fade-in">
+        Movies & Dialogues
+      </h2>
+      <p className="text-gray-400 max-w-2xl mx-auto mb-12 fade-in">
+        Cinema inspires imagination — every frame tells a story, every dialogue teaches emotion.
+      </p>
+
+      {/* Movie Dialogues Grid */}
+      <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-8 fade-in">
+        {movies.map((m, i) => (
+          <div
+            key={i}
+            className="p-6 bg-dark/60 border border-gold/20 rounded-2xl hover:bg-gold/10 transition-all duration-300 hover:scale-105 shadow-lg"
+          >
+            <div className="text-5xl mb-4">{m.icon}</div>
+            <h3 className="text-xl font-semibold text-gold mb-2">{m.title}</h3>
+            <p className="italic text-gray-300 mb-4">“{m.dialogue}”</p>
+            <p className="text-sm text-gray-500">{m.movie}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Movies;
+
+export const movies = [
+  {
+    title: "Hope Never Dies",
+    dialogue: "It's not who I am underneath, but what I do that defines me.",
+    movie: "Batman Begins",
+    icon: "🦇",
+  },
+  {
+    title: "Dream Big",
+    dialogue: "Don't ever let somebody tell you you can’t do something.",
+    movie: "The Pursuit of Happyness",
+    icon: "💫",
+  },
+  {
+    title: "Courage",
+    dialogue: "Fear is not your enemy. It is your compass showing you what you care about.",
+    movie: "Soul",
+    icon: "🔥",
+  },
+  {
+    title: "Legacy",
+    dialogue: "Great men are not born great, they grow great.",
+    movie: "The Godfather",
+    icon: "🎩",
+  },
+  {
+    title: "Dream Reality",
+    dialogue: "You mustn't be afraid to dream a little bigger, darling.",
+    movie: "Inception",
+    icon: "💭",
+  },
+  {
+    title: "Peace & Focus",
+    dialogue: "Your focus determines your reality.",
+    movie: "Star Wars: The Phantom Menace",
+    icon: "🛸",
+  },
+];
+
+import React from "react";
+import { designs } from "../mock";
+
+const Designs = () => {
+  return (
+    <section
+      id="designs"
+      className="section bg-gradient-to-b from-black via-dark to-black text-center"
+    >
+      <h2 className="text-4xl md:text-5xl font-bold glow mb-10 fade-in">
+        Designs & Artworks
+      </h2>
+      <p className="text-gray-400 max-w-2xl mx-auto mb-12 fade-in">
+        Every design starts with emotion — crafted to connect, inspire, and transform imagination into reality.
+      </p>
+
+      {/* Designs Grid */}
+      <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-8 fade-in">
+        {designs.map((d, i) => (
+          <div
+            key={i}
+            className="rounded-2xl overflow-hidden bg-dark/50 border border-gold/20 hover:border-gold/40 transition-all duration-300 shadow-lg hover:scale-105"
+          >
+            <img
+              src={d.image}
+              alt={d.title}
+              className="w-full h-56 object-cover hover:opacity-80 transition-all"
+            />
+            <div className="p-5 text-left">
+              <h3 className="text-xl font-semibold text-gold mb-1">{d.title}</h3>
+              <p className="text-gray-300 text-sm">{d.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Designs;
+
+export const designs = [
+  {
+    title: "The Golden Mind",
+    description: "A digital concept that visualizes focus, discipline, and inner fire through golden symmetry.",
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+  },
+  {
+    title: "Cyber Dreams",
+    description: "A blend of futuristic art and abstract thoughts, capturing digital creativity in motion.",
+    image: "https://images.unsplash.com/photo-1526318472351-bc6fa96f1a52",
+  },
+  {
+    title: "Urban Silence",
+    description: "Minimal cityscape showing the calm inside chaos — created using perspective geometry.",
+    image: "https://images.unsplash.com/photo-1497493292307-31c376b6e479",
+  },
+  {
+    title: "Rhythm of Lines",
+    description: "Sketch series inspired by the flow of music and sound waves in visual form.",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+  },
+  {
+    title: "Inner Flame",
+    description: "A character art piece symbolizing purpose, courage, and never-ending learning.",
+
+import React from "react";
+import { musicList } from "../mock";
+
+const Music = () => {
+  return (
+    <section
+      id="music"
+      className="section bg-gradient-to-b from-dark to-black text-center"
+    >
+      <h2 className="text-4xl md:text-5xl font-bold glow mb-10 fade-in">
+        Music & Vibes
+      </h2>
+      <p className="text-gray-400 max-w-2xl mx-auto mb-12 fade-in">
+        Every beat tells a story — the rhythm of creativity that drives imagination and emotion.
+      </p>
+
+      {/* Music Grid */}
+      <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-8 fade-in">
+        {musicList.map((m, i) => (
+          <div
+            key={i}
+            className="p-6 rounded-2xl bg-dark/60 border border-gold/20 hover:border-gold/40 transition-all duration-300 hover:scale-105 shadow-lg"
+          >
+            <div className="text-5xl mb-4">{m.icon}</div>
+            <h3 className="text-xl font-semibold text-gold mb-2">{m.title}</h3>
+            <p className="text-gray-300 text-sm mb-3">{m.description}</p>
+            <p className="text-xs text-gray-500">{m.mood}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Music;
+
+export const musicList = [
+  {
+    title: "Focus Flow",
+    description: "Lo-fi beats and gentle synths — designed for coding and deep creative sessions.",
+    mood: "🎧 Calm • Focus • Energy",
+    icon: "🎶",
+  },
+  {
+    title: "Dream Motion",
+    description: "Ambient layers that evoke imagination and storytelling moods.",
+    mood: "🌌 Ambient • Visionary",
+    icon: "🌠",
+  },
+  {
+    title: "Power Within",
+    description: "Epic cinematic tracks that awaken confidence and determination.",
+    mood: "⚡ Motivation • Strength",
+    icon: "🔥",
+  },
+  {
+    title: "Golden Hour",
+    description: "Soft acoustic tones reflecting peace and gratitude.",
+    mood: "☀️ Chill • Reflective",
+    icon: "🎸",
+  },
+  {
+    title: "Cyber Pulse",
+    description: "Electronic rhythms echoing the heartbeat of the digital world.",
+    mood: "🪩 Tech • Future • Night",
+    icon: "💫",
+  },
+  {
+    title: "Nova Beat",
+    description: "Signature AvonStudioz vibe — innovation, flow, and endless motion.",
+    mood: "♾️ Creative • Limitless",
+    icon: "🚀",
+  },
+];
+
+import React from "react";
+import { testimonials } from "../mock";
+
+const Testimonials = () => {
+  return (
+    <section
+      id="testimonials"
+      className="section bg-gradient-to-b from-black via-dark to-black text-center"
+    >
+      <h2 className="text-4xl md:text-5xl font-bold glow mb-10 fade-in">
+        Voices & Motivation
+      </h2>
+      <p className="text-gray-400 max-w-2xl mx-auto mb-12 fade-in">
+        Inspiration from the creative community and thoughts that fuel progress.
+      </p>
+
+      {/* Testimonials Grid */}
+      <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-8 fade-in">
+        {testimonials.map((t, i) => (
+          <div
+            key={i}
+            className="p-6 rounded-2xl bg-dark/60 border border-gold/20 hover:border-gold/40 transition-all duration-300 hover:scale-105 shadow-lg"
+          >
+            <div className="text-5xl text-gold mb-4">“</div>
+            <p className="text-gray-200 italic mb-4">"{t.quote}"</p>
+            <h3 className="text-gold font-semibold">{t.name}</h3>
+            <p className="text-sm text-gray-500">{t.role}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Testimonials;
+
+export const testimonials = [
+  {
+    quote: "AvonStudioz is not just a brand — it’s an emotion of creativity and growth.",
+    name: "Digital Creator",
+    role: "Visual Artist",
+  },
+  {
+    quote: "The energy and purpose behind every post inspires thousands to start their own journey.",
+    name: "Content Mentor",
+    role: "Motivation Coach",
+  },
+  {
+    quote: "Nova Coder’s blend of art, tech, and mindset is absolutely futuristic.",
+    name: "Tech Designer",
+    role: "UI/UX Innovator",
+  },
+  {
+    quote: "Every design and quote carries meaning — a signature Avon vibe.",
+    name: "Art Enthusiast",
+    role: "Follower",
+  },
+  {
+    quote: "The brand redefines passion and focus for modern creators.",
+    name: "Community Member",
+    role: "Creative Thinker",
+  },
+  {
+    quote: "Pure fire and golden vibes — it’s what modern inspiration looks like.",
+    name: "Film Editor",
+    role: "Cine Artist",
+  },
+];
+
+import React from "react";
+import { contactLinks } from "../mock";
+
+const Contact = () => {
+  return (
+    <section
+      id="contact"
+      className="section bg-gradient-to-b from-dark to-black text-center"
+    >
+      <h2 className="text-4xl md:text-5xl font-bold glow mb-10 fade-in">
+        Let's Connect
+      </h2>
+      <p className="text-gray-400 max-w-2xl mx-auto mb-12 fade-in">
+        Join the AvonStudioz journey — let's create, inspire, and build the future together.
+      </p>
+
+      <div className="flex flex-wrap justify-center gap-6 fade-in">
+        {contactLinks.map((link, i) => (
+          <a
+            key={i}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center p-5 rounded-xl border border-gold/30 bg-dark/60 hover:border-gold/60 transition-all hover:scale-110 shadow-lg"
+          >
+            <div className="text-4xl mb-2 text-gold">{link.icon}</div>
+            <span className="text-gray-300 text-sm">{link.name}</span>
+          </a>
+        ))}
+      </div>
+
+      <p className="mt-16 text-gray-500 text-sm fade-in">
+        © {new Date().getFullYear()} AvonStudioz | Crafted by <span className="text-gold">Nova Coder</span> ♾️
+      </p>
+    </section>
+  );
+};
+
+export default Contact;
+
+export const contactLinks = [
+  {
+    name: "GitHub",
+    icon: "💻",
+    url: "https://github.com/yourusername",
+  },
+  {
+    name: "Instagram",
+    icon: "📸",
+    url: "https://instagram.com/yourhandle",
+  },
+  {
+    name: "YouTube",
+    icon: "🎬",
+    url: "https://youtube.com/@yourchannel",
+  },
+  {
+    name: "Email",
+    icon: "📩",
+    url: "mailto:your@email.com",
+  },
+  {
+    name: "Portfolio",
+    icon: "🌐",
+    url: "https://yourportfolio.com",
+  },
+];
